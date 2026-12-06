@@ -18,7 +18,12 @@ class ViewController: UIViewController {
         // Do any additional setup after loading the view.
            textСhanges.text = "История изменений:"
         counter.text = "Значение счетчика : \(number) "
-            
+            // Это узнал от нейроки о скруглении углов
+            textСhanges.layer.cornerRadius = 20
+            textСhanges.clipsToBounds = true
+            counter.layer.cornerRadius = 20
+            counter.clipsToBounds = true
+            // С нейронкой понял как применять дату и как еe  записывать. Весь остальной код писал я без применения и объяснений нейронки
             formater.dateFormat = "dd.MM.yyyy HH:mm"
     }
     var number = 0
@@ -29,7 +34,7 @@ class ViewController: UIViewController {
         counter.text = "Значение счетчика : \(number) "
         let time = Date()
         let textTime = formater.string(from: time)
-        textСhanges.text = "[\(textTime)]\nЗначение изменено на +1"
+        textСhanges.text += "\n[\(textTime)]\nЗначение изменено на +1"
     }
     
     @IBAction func minusButton(_ sender: Any) {
@@ -39,12 +44,12 @@ class ViewController: UIViewController {
             let time = Date()
             let textTime = formater.string(from: time)
             
-            textСhanges.text = "[\(textTime)]\nЗначение изменено на -1"
+            textСhanges.text += "\n[\(textTime)]\nЗначение изменено на -1"
         } else {
             let time = Date()
             let textTime = formater.string(from: time)
             
-            textСhanges.text = "[\(textTime)]\nПопытка уменьшить значение счётчика ниже 0"
+            textСhanges.text += "\n[\(textTime)]\nПопытка уменьшить значение счётчика ниже 0"
         }
         
     }
@@ -55,7 +60,7 @@ class ViewController: UIViewController {
         counter.text = "Значение счетчика:\(number)"
         let time = Date()
         let textTime = formater.string(from: time)
-        textСhanges.text = "[\(textTime)]\nЗначение сброшено"
+        textСhanges.text += "\n[\(textTime)]\nЗначение сброшено"
     }
     
     
