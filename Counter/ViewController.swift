@@ -10,22 +10,59 @@ import UIKit
 class ViewController: UIViewController {
 
  
+    @IBOutlet weak var textСhanges: UITextView!
     
     @IBOutlet weak var counter: UILabel!
         override func viewDidLoad() {
         super.viewDidLoad()
         // Do any additional setup after loading the view.
-           
+           textСhanges.text = "История изменений:"
         counter.text = "Значение счетчика : \(number) "
+            
+            formater.dateFormat = "dd.MM.yyyy HH:mm"
     }
     var number = 0
+    let formater = DateFormatter()
 
     @IBAction func plusButton(_ sender: Any) {
-        print("Нажатие")
         number += 1
-        counter.text = " Значение счетчика: \(number)"
+        counter.text = "Значение счетчика : \(number) "
+        let time = Date()
+        let textTime = formater.string(from: time)
+        textСhanges.text = "[\(textTime)]\nЗначение изменено на +1"
     }
-   
-
+    
+    @IBAction func minusButton(_ sender: Any) {
+        if number > 0 {
+            number -= 1
+            counter.text = "Значение счетчика : \(number) "
+            let time = Date()
+            let textTime = formater.string(from: time)
+            
+            textСhanges.text = "[\(textTime)]\nЗначение изменено на -1"
+        } else {
+            let time = Date()
+            let textTime = formater.string(from: time)
+            
+            textСhanges.text = "[\(textTime)]\nПопытка уменьшить значение счётчика ниже 0"
+        }
+        
+    }
+    
+    
+    @IBAction func acButton(_ sender: Any) {
+        number = 0
+        counter.text = "Значение счетчика:\(number)"
+        let time = Date()
+        let textTime = formater.string(from: time)
+        textСhanges.text = "[\(textTime)]\nЗначение сброшено"
+    }
+    
+    
+    
+    
+    
+    
+    
 }
 
