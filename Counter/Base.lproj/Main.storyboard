@@ -32,7 +32,7 @@
                                             <color key="baseForegroundColor" systemColor="systemPinkColor"/>
                                         </buttonConfiguration>
                                         <connections>
-                                            <action selector="plusButton:" destination="BYZ-38-t0r" eventType="touchUpInside" id="3tQ-k9-atL"/>
+                                            <action selector="increaseButtonTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="Jvy-fy-YqE"/>
                                         </connections>
                                     </button>
                                     <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="nSJ-kt-Huz">
@@ -48,7 +48,7 @@
                                             <color key="baseForegroundColor" systemColor="systemBlueColor"/>
                                         </buttonConfiguration>
                                         <connections>
-                                            <action selector="minusButton:" destination="BYZ-38-t0r" eventType="touchUpInside" id="xaO-pR-k8s"/>
+                                            <action selector="decreaseButtonTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="mf2-4M-EsY"/>
                                         </connections>
                                     </button>
                                     <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="dQe-kO-0z0">
@@ -64,7 +64,7 @@
                                             <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         </buttonConfiguration>
                                         <connections>
-                                            <action selector="acButton:" destination="BYZ-38-t0r" eventType="touchUpInside" id="dBU-UK-jNr"/>
+                                            <action selector="resetButtonTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="SKe-Oz-xbV"/>
                                         </connections>
                                     </button>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Значение счётчика: 0" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="6Nd-wm-eVA">
@@ -97,8 +97,8 @@
                         </constraints>
                     </view>
                     <connections>
-                        <outlet property="counter" destination="6Nd-wm-eVA" id="uTJ-7R-7qH"/>
-                        <outlet property="textСhanges" destination="h4G-61-nM3" id="ied-Cr-sVr"/>
+                        <outlet property="counterLabel" destination="6Nd-wm-eVA" id="nqR-36-YnH"/>
+                        <outlet property="historyTextView" destination="h4G-61-nM3" id="CpC-Bs-tK7"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>

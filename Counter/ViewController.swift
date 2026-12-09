@@ -7,67 +7,64 @@
 
 import UIKit
 
-class ViewController: UIViewController {
-
- 
-    @IBOutlet weak var textСhanges: UITextView!
-    
-    @IBOutlet weak var counter: UILabel!
-        override func viewDidLoad() {
-        super.viewDidLoad()
-        // Do any additional setup after loading the view.
-           textСhanges.text = "История изменений:"
-        counter.text = "Значение счетчика : \(number) "
-            // Это узнал от нейроки о скруглении углов
-            textСhanges.layer.cornerRadius = 20
-            textСhanges.clipsToBounds = true
-            counter.layer.cornerRadius = 20
-            counter.clipsToBounds = true
-            // С нейронкой понял как применять дату и как еe  записывать. Весь остальной код писал я без применения и объяснений нейронки
-            formater.dateFormat = "dd.MM.yyyy HH:mm"
-    }
-    var number = 0
-    let formater = DateFormatter()
-
-    @IBAction func plusButton(_ sender: Any) {
-        number += 1
-        counter.text = "Значение счетчика : \(number) "
-        let time = Date()
-        let textTime = formater.string(from: time)
-        textСhanges.text += "\n[\(textTime)]\nЗначение изменено на +1"
-    }
-    
-    @IBAction func minusButton(_ sender: Any) {
-        if number > 0 {
-            number -= 1
-            counter.text = "Значение счетчика : \(number) "
-            let time = Date()
-            let textTime = formater.string(from: time)
-            
-            textСhanges.text += "\n[\(textTime)]\nЗначение изменено на -1"
-        } else {
-            let time = Date()
-            let textTime = formater.string(from: time)
-            
-            textСhanges.text += "\n[\(textTime)]\nПопытка уменьшить значение счётчика ниже 0"
-        }
-        
-    }
-    
-    
-    @IBAction func acButton(_ sender: Any) {
-        number = 0
-        counter.text = "Значение счетчика:\(number)"
-        let time = Date()
-        let textTime = formater.string(from: time)
-        textСhanges.text += "\n[\(textTime)]\nЗначение сброшено"
-    }
-    
-    
-    
-    
-    
-    
-    
+// MARK: - Constants
+private enum Constants {
+    static let cornerRadius: CGFloat = 20
+    static let dateFormat = "dd.MM.yyyy HH:mm"
 }
 
+final class ViewController: UIViewController {
+    
+    // MARK: - IBOutlets
+    @IBOutlet private weak var historyTextView: UITextView!
+    @IBOutlet private weak var counterLabel: UILabel!
+    
+    // MARK: - Private Properties
+    private var counterValue = 0
+    private let dateFormatter = DateFormatter()
+    
+    // MARK: - Lifecycle
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        historyTextView.text = "История изменений:"
+        updateCounterLabel()
+        historyTextView.layer.cornerRadius = Constants.cornerRadius
+        historyTextView.clipsToBounds = true
+        counterLabel.layer.cornerRadius = Constants.cornerRadius
+        counterLabel.clipsToBounds = true
+        dateFormatter.dateFormat = Constants.dateFormat
+    }
+    
+    // MARK: - IBActions
+    @IBAction private func increaseButtonTapped(_ sender: Any) {
+        counterValue += 1
+        updateCounterLabel()
+        addHistoryEntry("Значение изменено на +1")
+    }
+    
+    @IBAction  private func decreaseButtonTapped(_ sender: Any) {
+        
+        guard counterValue > 0 else {
+            addHistoryEntry("Попытка уменьшить значение счётчика ниже 0")
+            return
+        }
+        counterValue -= 1
+        updateCounterLabel()
+        addHistoryEntry("Значение изменено на -1")
+    }
+    
+    @IBAction private func resetButtonTapped(_ sender: Any) {
+        counterValue = 0
+        updateCounterLabel()
+        addHistoryEntry("Значение сброшено")
+    }
+    // MARK: - Private Methods
+    private func addHistoryEntry(_ message:String) {
+        let date = dateFormatter.string(from: Date())
+        historyTextView.text += "\n[\(date)]\n\(message)"
+    }
+    private func updateCounterLabel() {
+        counterLabel.text = "Значение счетчика: \(counterValue)"
+    }
+}
